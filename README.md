@@ -4,7 +4,7 @@ A macOS menu bar app for the CLI services you want to keep running while you’r
 
 ## Install
 
-Run `./install.sh` from this folder on macOS 13 or later with the Xcode command line tools installed. The script builds and opens `~/Applications/Daemons.app` and registers it to open on login. A fresh install puts a stopped example service in `~/.daemons` so you can try the controls.
+Clone [ez-gz/daemons](https://github.com/ez-gz/daemons) and run `./install.sh` on macOS 13 or later with the Xcode command line tools installed. The script builds and opens `~/Applications/Daemons.app` and registers it to open on login. A fresh install puts a stopped example service in `~/.daemons` so you can try the controls.
 
 ## Add a CLI service
 
@@ -39,3 +39,7 @@ To show and control a LaunchAgent installed outside Daemons without modifying it
 Daemons looks up `~/Library/LaunchAgents/<launchdLabel>.plist` (which must be a regular file, not a symlink) and reads it only to display its `RunAtLoad` setting and log paths (`StandardOutPath` / `StandardErrorPath`). It never edits, moves, or deletes the plist. **Start** bootstraps or kickstarts the agent, **Restart** runs `launchctl kickstart -k`, and **Stop** unloads it until the next login or **Start**.
 
 Set `"readOnly": true` to monitor status and view logs while hiding **Start**, **Restart**, and **Stop**. Removing the JSON definition removes the row from the menu without affecting the LaunchAgent.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
